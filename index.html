@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Utkarsh Barnwal — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Utkarsh Barnwal, Full-Stack Developer (Java, Spring Boot, React, Python).">
+<meta property="og:title" content="Utkarsh Barnwal — Full-Stack Developer"><meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap">
+<style>
+:root{--bg:#080808;--red:#A30D20;--hot:#c8132b;--deep:#650A16;--tx:#F5F1EB;--mu:#A5A0A0}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;margin:0;line-height:.95;font-weight:400}
+a{color:inherit;text-decoration:none}section{padding:90px 6vw;position:relative}
+.sec{background:radial-gradient(ellipse at 100% 0,rgba(101,10,22,.35),transparent 55%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px 6vw;padding-top:calc(12px + env(safe-area-inset-top,0px));background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid #1e1e1e}
+.logo small{display:block;color:var(--red);font-size:10px}.logo b{font-size:14px;letter-spacing:.1em}
+nav .links{display:flex;gap:28px}nav .links a{padding:4px 0;border-bottom:1px solid transparent}nav .links a:hover,nav .links a.on{border-color:var(--red)}
+.btn,.cta{border:1px solid #444;border-radius:99px;padding:12px 24px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;background:none;color:var(--tx);transition:box-shadow .25s,background .25s,border-color .25s;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.btn.p,.cta:hover{background:#8f0c1d;border-color:#8f0c1d;box-shadow:0 0 28px rgba(163,13,32,.55)}.btn:hover{border-color:var(--hot);box-shadow:0 0 24px rgba(163,13,32,.5)}
+#burger{display:none;background:none;border:0;color:var(--tx);font-size:26px}
+#cdot,#cring{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;display:none}
+#cdot{width:7px;height:7px;background:var(--hot);margin:-3.5px}#cring{width:34px;height:34px;border:1px solid rgba(200,19,43,.7);margin:-17px;transition:width .2s,height .2s,margin .2s,background .2s}
+#cring.h{width:60px;height:60px;margin:-30px;background:rgba(163,13,32,.18)}
+@media(pointer:fine){#cdot,#cring{display:block}body,a,button{cursor:none}}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr .8fr;align-items:center;gap:20px;padding-top:110px;background:radial-gradient(ellipse at 90% 0,var(--deep),transparent 50%)}
+.bg{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);font:30vw/1 Anton;color:rgba(110,10,24,.55);z-index:0;pointer-events:none;white-space:nowrap;text-shadow:0 0 80px rgba(163,13,32,.4)}
+.hero>*{position:relative;z-index:1}.hero>.bg{position:absolute;z-index:0}.hero h1{font-size:clamp(60px,9.5vw,150px);text-shadow:0 4px 30px #000}
+.role{color:var(--hot);margin:22px 0;font-size:16px}.role:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hot);margin-right:10px}
+.hero p.i{max-width:520px;font-size:19px;color:#e2ddd6}
+.ic{width:46px;height:46px;border-radius:50%;border:1px solid #444;display:inline-grid;place-items:center;margin-right:8px;transition:.25s;font:600 12px 'JetBrains Mono'}.ic:hover{border-color:var(--hot);box-shadow:0 0 20px rgba(163,13,32,.5)}
+.cutwrap{position:relative;align-self:end;margin:0 -8% -40px}.cutwrap:before{content:"";position:absolute;inset:10% 0 0;background:radial-gradient(circle at 50% 45%,rgba(200,19,43,.55),transparent 65%);filter:blur(30px)}
+.cut{position:relative;width:100%;display:block;filter:grayscale(1) contrast(1.12) drop-shadow(0 0 28px rgba(163,13,32,.7));-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);transition:transform .2s;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -8px}}
+.card{background:rgba(255,255,255,.04);border:1px solid #2a2a2a;border-radius:14px;padding:22px;transition:.3s}
+.card:hover{border-color:var(--red);box-shadow:0 0 30px rgba(163,13,32,.35);transform:translateY(-4px)}
+.rcol .card,.rcol .it{margin-bottom:26px}
+.it h4{margin:0;font-size:14px;letter-spacing:.06em}.it h4:before{content:"+";color:var(--hot);margin-right:10px}.it span{display:block;color:var(--mu);font-size:13px;margin-left:20px}
+.strip{grid-column:1/-1;border-top:1px solid #222;padding-top:18px;color:var(--mu);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+h2{font-size:clamp(46px,7vw,100px);margin-bottom:34px;border-bottom:1px solid #222;padding-bottom:18px}
+h2 em{display:block;font:normal 12px 'JetBrains Mono';color:var(--hot);letter-spacing:.14em;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tag{display:inline-block;border:1px solid #444;border-radius:99px;padding:2px 12px;margin:3px 3px 0 0;font-size:12px;color:var(--mu)}
+.pn{color:var(--hot);font:42px Anton}
+/* skills orbit */
+#orbit{position:relative;width:min(560px,92vw);aspect-ratio:1;margin:0 auto;--R:215px;--n:58px}
+#orbit:before{content:"";position:absolute;inset:calc(50% - var(--R));border:1px dashed rgba(200,19,43,.35);border-radius:50%}
+.ring{position:absolute;inset:0;animation:spin 48s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes cspin{to{transform:rotate(-360deg)}}
+.nd{position:absolute;left:50%;top:50%;width:0;height:0}
+.ni{position:absolute}.nn{width:var(--n);height:var(--n);margin:calc(var(--n)/-2);border-radius:50%;border:1px solid var(--red);background:radial-gradient(circle,#4a0a14,#1a0408);display:grid;place-items:center;font:600 12px 'JetBrains Mono';cursor:pointer;animation:cspin 48s linear infinite;transition:background .3s,box-shadow .3s,scale .3s;box-shadow:0 0 16px rgba(163,13,32,.35)}
+.nn.on{background:radial-gradient(circle,#b01830,#3a060e);box-shadow:0 0 36px rgba(200,19,43,.9);scale:1.3;border-color:#ff5468}
+#orbit:hover .ring,#orbit:hover .nn{animation-play-state:paused}
+#ctr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(300px,56%)}
+#ctr .big{width:110px;height:110px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle,#b01830,#3a060e);display:grid;place-items:center;font:400 40px Anton;box-shadow:0 0 60px rgba(200,19,43,.75);animation:pl 2.6s infinite}@keyframes pl{50%{box-shadow:0 0 90px rgba(200,19,43,1)}}
+#ctr h3{font-size:34px}#ctr p{font-size:14px;color:#d8d3cc;margin:6px 0 0}
+#pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:34px 0}
+.pill{border:1px solid #444;border-radius:99px;padding:8px 18px;background:none;color:var(--tx);font:12px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.pill.on,.pill:hover{border-color:var(--hot);background:rgba(163,13,32,.25)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.metrics .card h3{font-size:54px}
+/* experience */
+.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.xc{position:relative;overflow:hidden;padding:30px}.xc .gn{position:absolute;right:14px;top:-6px;font:120px/1 Anton;color:rgba(163,13,32,.16)}
+.xc .bd{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--hot),var(--deep));display:grid;place-items:center;font:20px Anton;margin-bottom:16px;box-shadow:0 0 24px rgba(163,13,32,.5)}
+.xc .ch{display:inline-block;border:1px solid var(--red);color:#ff6b7c;border-radius:99px;padding:3px 12px;margin-bottom:12px}.xc h3{font-size:32px;margin-bottom:6px}
+/* journey */
+#tl{position:relative;max-width:1000px;margin:50px auto 0}#tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--hot),var(--deep) 80%,transparent);box-shadow:0 0 14px var(--hot);transform:translateX(-1px)}
+.yr{position:relative;width:50%;padding:0 46px 50px 0}.yr:nth-child(even){margin-left:50%;padding:0 0 50px 46px}
+.yr:after{content:"";position:absolute;top:22px;right:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--hot);box-shadow:0 0 18px var(--hot)}.yr:nth-child(even):after{right:auto;left:-9px}
+.yr .y{font:56px Anton;color:var(--hot);line-height:1}.yr ul{list-style:none;margin:12px 0 0;padding:0}.yr li{padding:6px 0 6px 18px;position:relative;font-size:14px;color:#d8d3cc;border-top:1px solid #222}.yr li:before{content:"";position:absolute;left:0;top:15px;width:6px;height:6px;border-radius:50%;background:var(--hot)}.yr li b{color:var(--tx);font-weight:600}
+/* book */
+#bookwrap{text-align:center}
+#cover{width:min(400px,88vw);aspect-ratio:1/1.02;margin:auto;border-radius:6px 18px 18px 6px;background:linear-gradient(135deg,#a51a28,#5c0c16);border:0;border-left:22px solid #8a1220;display:grid;place-content:center;gap:16px;cursor:pointer;transition:transform .6s,opacity .6s;transform-origin:left;box-shadow:0 0 70px rgba(163,13,32,.5),inset 0 0 0 10px #a51a28,inset 0 0 0 11px rgba(214,180,110,.55);color:#d6b46e;font-family:inherit}
+#cover:hover{transform:perspective(1200px) rotateY(-14deg)}#cover h3{font-size:56px;color:#d6b46e;margin:6px 0}#cover i{display:block;height:1px;width:70px;background:#d6b46e;margin:auto}#cover.opening{transform:perspective(1200px) rotateY(-110deg);opacity:0}
+#book{display:none;grid-template-columns:1fr 1fr;max-width:1040px;margin:auto;background:#f1e8db;color:#1a1210;border-radius:14px;text-align:left;box-shadow:0 30px 90px #000,0 0 80px rgba(163,13,32,.3);perspective:2000px}
+#book.open{display:grid;animation:bo .8s ease-out}@keyframes bo{from{transform:rotateY(-80deg) scale(.8);opacity:0;transform-origin:left}}
+.pg{padding:26px;min-height:440px}.pg.l{border-right:1px solid #c9bba6;box-shadow:inset -18px 0 24px -20px rgba(0,0,0,.35)}.pg.r{cursor:pointer;transform-origin:left center;backface-visibility:hidden}
+.slot{aspect-ratio:4/3;border:2px dashed #b9a98f;background:#faf5ec;display:grid;place-items:center;text-align:center;color:#7a6b58;cursor:zoom-in;overflow:hidden;padding:6px}.slot img{width:100%;height:100%;object-fit:contain}
+#book h3{color:var(--red);font-size:36px;margin:8px 0}.ctl{margin-top:24px;display:none;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;place-items:center;z-index:500}#zoom img{max-width:92vw;max-height:92vh}
+.info{display:flex;gap:14px;align-items:center;margin-bottom:12px;padding:14px 18px}.info .ico{width:44px;height:44px;border-radius:50%;border:1px solid #444;display:grid;place-items:center;flex:none;font:600 12px 'JetBrains Mono'}
+.info small{display:block;color:var(--hot);font:11px 'JetBrains Mono';letter-spacing:.12em}.info .btn{margin-left:auto;padding:6px 14px}
+label{display:block;margin:14px 0 6px}input,textarea{width:100%;background:#0f0f0f;border:1px solid #333;color:var(--tx);padding:14px;border-radius:12px;font:inherit}input:focus,textarea:focus{outline:0;border-color:var(--hot);box-shadow:0 0 14px rgba(200,19,43,.35)}
+#fs{color:var(--hot);min-height:20px}
+#rmodal{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:500;padding:3vh 4vw}#rmodal.open{display:block}#rmodal .bar{display:flex;gap:10px;justify-content:flex-end;margin-bottom:10px}#rmodal iframe{width:100%;height:calc(100% - 56px);border:0;border-radius:12px;background:#fff}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:13px;z-index:40}#dots a{width:9px;height:9px;border-radius:50%;background:#444;transition:.3s}#dots a.on{background:var(--hot);box-shadow:0 0 12px var(--hot);transform:scale(1.4)}
+#top{position:fixed;right:24px;bottom:92px;width:40px;height:40px;border-radius:50%;background:#222;border:1px solid #444;color:#fff;display:none;z-index:40}
+/* chat */
+#chatbtn{position:fixed;right:18px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#8f0c1d;border:0;color:#fff;font-size:24px;z-index:60;box-shadow:0 0 30px rgba(200,19,43,.6);animation:pls 2.4s infinite}@keyframes pls{50%{box-shadow:0 0 50px rgba(200,19,43,.95)}}
+#chat{position:fixed;right:18px;bottom:88px;width:min(380px,calc(100vw - 36px));height:min(540px,70vh);background:#111;border:1px solid #333;border-radius:18px;z-index:60;display:none;flex-direction:column;box-shadow:0 20px 70px #000,0 0 40px rgba(163,13,32,.3);overflow:hidden}#chat.open{display:flex}
+#chat header{padding:14px 16px;border-bottom:1px solid #2a2a2a;display:flex;align-items:center;gap:10px}#chat header .t{flex:1}#chat header b{display:block;font:13px 'JetBrains Mono';letter-spacing:.08em}
+#chat header small{color:var(--mu);font:10px 'JetBrains Mono'}#chat header small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0243a;margin-right:6px}
+#chat header button{background:none;border:0;color:var(--mu);font:11px 'JetBrains Mono';padding:4px}#chat header button:hover{color:#fff}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;background:#1d1d1d;align-self:flex-start;word-wrap:break-word}.m.u{background:#8f0c1d;align-self:flex-end}.m a{color:#ff8c9a;text-decoration:underline}
+#sug{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid #222}#sug button{background:none;border:1px solid #444;border-radius:99px;color:var(--tx);font:11px 'JetBrains Mono';padding:6px 12px}#sug button:hover{border-color:var(--hot)}
+#cf{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #222}#cf input{padding:10px 14px}
+footer{padding:30px 6vw;border-top:1px solid #222;color:var(--mu);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.cutwrap{max-width:420px;margin:0 auto -40px}.links,.cta{display:none}nav .links.show{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#080808;padding:20px 6vw;gap:16px}#burger{display:block}#book.open{grid-template-columns:1fr}.pg.l{border:0;border-bottom:1px solid #c9bba6}#dots{display:none}#orbit{--R:36vw;--n:40px}.nn{font-size:10px}#ctr .big{width:80px;height:80px;font-size:30px}#ctr h3{font-size:24px}#ctr p{display:none}
+#tl:before{left:14px}.yr,.yr:nth-child(even){width:100%;margin:0;padding:0 0 40px 46px}.yr:after,.yr:nth-child(even):after{left:5px;right:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div id="cdot"></div><div id="cring"></div>
+<nav><a href="#home" class="logo mono"><small>Full-stack developer / Galgotias</small><b>UTKARSH BARNWAL</b></a>
+<div class="links mono" id="menu"><a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+<a class="cta mono" href="#contact">Open to internships ↗</a><button id="burger" aria-label="Menu">☰</button></nav>
+<div id="dots"></div>
+
+<section class="hero" id="home"><div class="bg">UTKARSH</div>
+<div><h1>Utkarsh<br>Barnwal</h1><div class="role mono" id="role"></div>
+<p class="i">Computer Science student and IT Intern passionate about building scalable web applications, backend systems, and AI-powered solutions. I enjoy turning ideas into practical products using Java, Spring Boot, React.js, Python, and modern technologies.</p>
+<p class="mono" style="color:var(--mu)">⌖ Based in India</p>
+<p><a class="btn p" href="#work">View my work</a> <a class="btn" href="resume.pdf" download>▤ Resume</a></p>
+<p><a class="ic" href="https://github.com/utkarsh713" target="_blank" rel="noopener" aria-label="GitHub">GH</a><a class="ic" href="https://www.linkedin.com/in/utkarsh-barnwal-1a711b33a/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a class="ic" href="https://leetcode.com/u/Utkarsh_Barnwal/" target="_blank" rel="noopener" aria-label="LeetCode">&lt;/&gt;</a><a class="ic" href="mailto:utkarshbaranwal199@gmail.com" aria-label="Email">@</a></p></div>
+<div class="cutwrap" id="ph"><img class="cut" src="assets/photo.png" alt="Utkarsh Barnwal"></div>
+<div class="rcol"><div class="card"><div class="mono" style="color:var(--red);font-size:10px">◎ Philosophy</div><p style="margin:8px 0 0">"Turning ideas into practical products."</p></div>
+<div class="it"><h4>FULL-STACK BUILDS</h4><span>React.js, Spring Boot and MySQL in one product</span></div>
+<div class="it"><h4>AI-POWERED PROJECTS</h4><span>Python, OpenCV, NLP and Gemini AI</span></div>
+<div class="it"><h4>BACKEND &amp; APIS</h4><span>REST APIs with Spring Boot, FastAPI and Flask</span></div></div>
+<div class="strip mono"><span>BCA (Hons.) CS · Galgotias University · GPA 7.5/10</span><span>IT Intern @ Samavart · Java Full Stack @ EduSkills</span><a href="#work">Explore selected works ↓</a></div></section>
+
+<section id="about" class="sec"><h2 class="rv"><em>01. About</em>About me</h2><div class="grid"><div class="rv" style="grid-column:span 2;min-width:260px">
+<p>I'm Utkarsh Barnwal, a BCA (Hons.) Computer Science student at Galgotias University (2024–2028), currently working as an IT Intern at Samavart Software Pvt. Ltd.</p>
+<p>I am passionate about software development, Java, Spring Boot, React.js, REST API development, Python, and AI/ML technologies.</p>
+<p>I enjoy developing full-stack applications, solving real-world problems, working with databases, and exploring modern technologies.</p>
+<p>Through academic projects, hackathons, and internship experience, I am continuously improving my technical skills and software engineering fundamentals.</p>
+<p>My goal is to become a skilled Software Developer and contribute to building meaningful, scalable, and innovative technology products.</p></div>
+<div class="card rv"><div class="mono" style="color:var(--red)">Education</div><h3>BCA (Hons.) CS</h3><p>Galgotias University<br>2024–2028 · GPA 7.5/10</p></div>
+<div class="card rv"><div class="mono" style="color:var(--red)">Internship</div><h3>IT Intern</h3><p>Samavart Software Pvt. Ltd.</p></div></div></section>
+
+<section id="work"><h2 class="rv"><em>02. Work</em>Selected work</h2><div class="grid" id="projects"></div></section>
+
+<section id="skills" class="sec"><h2 class="rv"><em>03. Skills</em>Skills</h2>
+<div id="orbit"><div class="ring" id="ring"></div><div id="ctr"><div class="big" id="sbig"></div><h3 id="sn"></h3><div class="mono" id="sc" style="color:var(--hot)"></div><p id="sd"></p></div></div>
+<div id="pills"></div>
+<div class="card"><div class="mono" style="color:var(--hot);margin-bottom:14px">Currently strong in</div><div class="metrics">
+<div class="card"><h3>7.5</h3><div class="mono">GPA, Galgotias</div></div><div class="card"><h3>6</h3><div class="mono">Projects on GitHub</div></div><div class="card"><h3>2</h3><div class="mono">Internships</div></div><div class="card"><h3>12</h3><div class="mono">Certificates</div></div></div></div></section>
+
+<section id="certificates"><h2 class="rv"><em>04. Certificates</em>Certifications &amp; achievements</h2>
+<div id="bookwrap"><button id="cover" aria-label="Open certificate book"><span class="mono">Utkarsh Barnwal</span><i></i><h3>Certificates</h3><i></i><span class="mono">▯ Click to open</span></button>
+<div id="book"><div class="pg l" id="lp"><div class="slot" id="cimg"></div><p class="mono" style="color:#7a6b58;display:flex;justify-content:space-between"><span id="cn"></span><span>Click image to zoom</span></p></div>
+<div class="pg r" id="rp"><div class="mono" style="color:var(--red)" id="ck">Certification</div><h3 id="ct"></h3><div class="mono" id="cm" style="color:#6b5d4b"></div><hr style="width:80px;margin:14px 0;border:0;border-top:2px solid var(--red)"><p id="cd"></p><div class="mono" style="color:#7a6b58;margin-top:18px">What it covers</div><div id="cs"></div><p><a id="cl" class="btn p" target="_blank" rel="noopener">◉ View certificate</a></p><p class="mono" style="color:#9a8a76;font-size:10px">Click this page to turn →</p></div></div>
+<div class="ctl mono" id="ctl"><button class="btn" id="prev">‹ Prev</button><span id="cc"></span><button class="btn" id="next">Next ›</button><button class="btn" id="close">Close book</button></div></div></section>
+
+<section id="experience" class="sec"><h2 class="rv"><em>05. Experience</em>Experience</h2><div class="xg" id="xg"></div>
+<h2 class="rv" style="margin-top:100px"><em>06. Journey</em>My journey</h2><div id="tl"></div></section>
+
+<section id="contact"><h2 class="rv"><em>07. Contact</em>Let's build something great together.</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px"><div><p style="font-size:18px">Have an opportunity, an interesting project, or an idea? Let's connect and build something meaningful.</p>
+<p><span class="btn mono" style="cursor:default"><span style="color:var(--hot)">●</span> Open to internships</span></p>
+<div class="card info"><span class="ico">✉</span><div><small>EMAIL</small><span id="em">utkarshbaranwal199@gmail.com</span></div><button class="btn" id="cp">Copy</button></div>
+<a class="card info" href="https://www.linkedin.com/in/utkarsh-barnwal-1a711b33a/" target="_blank" rel="noopener"><span class="ico">in</span><div><small>LINKEDIN</small>linkedin.com/in/utkarsh-barnwal</div></a>
+<a class="card info" href="https://github.com/utkarsh713" target="_blank" rel="noopener"><span class="ico">GH</span><div><small>GITHUB</small>github.com/utkarsh713</div></a>
+<a class="card info" href="https://leetcode.com/u/Utkarsh_Barnwal/" target="_blank" rel="noopener"><span class="ico">&lt;/&gt;</span><div><small>LEETCODE</small>leetcode.com/u/Utkarsh_Barnwal</div></a>
+<p><a class="btn p" href="resume.pdf" download>⤓ Download resume</a> <button class="btn" id="rview" type="button">View resume</button></p></div>
+<form id="form" class="card" novalidate><div class="mono" style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div>Name *<input name="name" placeholder="Your name"></div><div>Email *<input name="email" type="email" placeholder="you@example.com"></div></div>
+<label class="mono">Subject (optional)</label><input name="subject" placeholder="Internship / Project / Opportunity">
+<label class="mono">Message *</label><textarea name="message" rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+<p id="fs" class="mono" role="status"></p><button class="btn p" type="submit">Send message →</button></form></div></section>
+<footer class="mono"><span>© 2026 Utkarsh Barnwal</span><span>Built with HTML, CSS &amp; JS</span></footer>
+
+<button id="chatbtn" aria-label="Open chat">💬</button>
+<div id="chat" role="dialog" aria-label="Utkarsh's AI Buddy"><header><div class="t"><b>UTKARSH'S AI BUDDY</b><small>ONLINE</small></div><button id="clr">CLEAR</button><button id="x" aria-label="Close">✕</button></header>
+<div id="msgs"></div><div id="sug"></div><form id="cf"><input id="ci" placeholder="Ask about projects, skills..." autocomplete="off"><button class="btn p" style="padding:8px 16px">Send</button></form></div>
+<button id="top" aria-label="Back to top">↑</button><div id="zoom"><img alt=""></div>
+<div id="rmodal" role="dialog" aria-label="Resume preview"><div class="bar"><a class="btn p" href="resume.pdf" download>⤓ Download</a><button class="btn" id="rclose" type="button">Close ✕</button></div><iframe title="Resume preview" src="about:blank"></iframe></div>
+
+<script>
+// ===== CENTRAL DATA — edit here =====
+const FORMSPREE_ID=""; // Formspree form id; empty = opens your email app
+const CHAT_API="";     // optional: your own endpoint that accepts {message} and returns {reply}; empty = built-in answers
+const GH="https://github.com/utkarsh713/",LC="https://leetcode.com/u/Utkarsh_Barnwal/",LI="https://www.linkedin.com/in/utkarsh-barnwal-1a711b33a/",MAIL="utkarshbaranwal199@gmail.com";
+const PROJECTS=[
+{n:"Flappy Bird Game",d:"A simple and engaging 2D arcade game where players control a bird and navigate through obstacles.",t:["JavaScript"],gh:"Flappy-Bird-Game",k:"flappy|bird"},
+{n:"VeritasAI",d:"AI-powered fake news detection platform using Machine Learning, NLP, and Gemini AI to verify news credibility and provide news intelligence.",t:["Python","Flask","NLP","TF-IDF","Chart.js"],gh:"VeritasAI",k:"veritas|fake news"},
+{n:"Portfolio",d:"Personal portfolio website showcasing my skills, projects, and experience.",t:["HTML","CSS","JavaScript"],gh:"Portfolio",live:"https://utkarsh713.github.io/Portfolio/",k:"portfolio"},
+{n:"Proof-of-Work",d:"AI-powered public works verification platform using before/after evidence, GPS, timestamps, AI verification, and citizen feedback.",t:["React.js","Spring Boot","MySQL","Python","OpenCV"],gh:"proof-of-work",k:"proof"},
+{n:"Virtual Mouse",d:"AI-powered virtual mouse that controls the desktop using real-time hand gestures and computer vision.",t:["Python"],gh:"virtual-mouse",k:"mouse|gesture"},
+{n:"Answer Sheet Evaluation System",d:"PROMOTE – AI-powered university answer sheet evaluation and feedback platform.",t:["Python"],gh:"Answer-Sheet-Evaluation-System",k:"answer|promote|evaluation"}];
+// name, category, description, featured
+const SK=[["Java","Languages","Core and Advanced Java — my main language for backend development.",1],["Python","Languages","Behind VeritasAI, Virtual Mouse and the Answer Sheet Evaluation System.",1],["JavaScript","Languages","Used in Flappy Bird Game, this portfolio and my frontend work.",1],
+["HTML5","Frontend","Semantic page structure for every web project."],["CSS3","Frontend","Responsive layouts and styling, plus Bootstrap."],["React.js","Frontend","Frontend of Proof-of-Work.",1],
+["Spring Boot","Backend","Backend framework used in Proof-of-Work and at my Samavart internship.",1],["Hibernate","Backend","ORM covered in my Java Full Stack internship at EduSkills."],["REST APIs","Backend","Designing and consuming APIs across my full-stack projects."],["FastAPI","Backend","Python API framework I worked with at Samavart.",1],["Flask","Backend","Lightweight Python web framework."],
+["MySQL","Databases","Relational database for Proof-of-Work and my internship work.",1],["SQL","Databases","Querying and designing relational data."],
+["DSA","Core CS","Data Structures & Algorithms — practised on LeetCode.",1],["OOP","Core CS","Object-oriented design, mainly in Java."],["DBMS","Core CS","Database management fundamentals."],["Networks","Core CS","Computer Networks fundamentals."],
+["Git","Tools","Version control for all my projects.",1],["GitHub","Tools","Where all six of my projects live.",1],["VS Code","Tools","My everyday code editor."]];
+const SI={"React.js":"RE","Spring Boot":"SB","REST APIs":"RA","HTML5":"H5","CSS3":"C3","VS Code":"VS","Networks":"CN","JavaScript":"JS","FastAPI":"FA","MySQL":"MY","GitHub":"GH"};
+const ini=s=>SI[s]||s.replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase();
+// certificates: file in assets/. Add more objects here any time.
+const CERTS=[
+{t:"IT Intern — Certificate of Appreciation",i:"Samavart Software Pvt. Ltd.",d:"17 Sep – 17 Dec 2026",x:"Issued on 18 December 2026 by CEO Shalini Singh in appreciation of three months of work as an IT Intern at Samavart, from 17 September to 17 December 2026.",s:["IT Internship","MySQL","Spring Boot","FastAPI"],img:"c01.jpg"},
+{t:"Java Full Stack With Project — Internship",i:"EduSkills Academy",d:"Issued 14 Dec 2026",x:"Internship Credential for completing an 8-week Java Full Stack program, with a hands-on project: Text Search Indexer. Certificate ID 2026-279A03A851.",s:["Core & Advanced Java","Spring Boot","Hibernate","MySQL","HTML/CSS/Bootstrap","JavaScript & jQuery","Git"],img:"c02.jpg"},
+{t:"VibeCon 2.0 — Volunteer",i:"Galgotias University × OSCODE",d:"15 Oct 2026",x:"Certificate of Appreciation for volunteering at VibeCon 2.0, held at Galgotias University, Greater Noida, in collaboration with OSCODE.",s:["Volunteering","Event support"],img:"c03.jpg"},
+{t:"PromptWars Virtual — Challenge 4",i:"Google for Developers × H2S",d:"25 Aug 2026",x:"Certificate of Appreciation for a successful submission of a verified Generative AI solution for Challenge 4 during PromptWars Virtual (Build with AI). Certificate ID 2026H2S07PWVCHL4-A01202.",s:["Generative AI","Prompt engineering","Hackathon"],img:"c04.jpg"},
+{t:"CodeWars Hackathon — Top 130 Finalist",i:"Hacker's Unity",d:"22–23 Aug 2026",x:"Certificate of Participation for placing among the Top 130 finalist teams out of 500+ participating teams in the CodeWars Hackathon organized by Hacker's Unity.",s:["Hackathon","Teamwork","Problem solving"],img:"c05.jpg"},
+{t:"Hack-The-Den 2026",i:"Coders Den × IEEE IPEC Student Branch",d:"12 Jun 2026",x:"Certificate of Participation for taking part in Hack-The-Den 2026, held at the Coding Blocks Office, organized by Coders Den with the IEEE IPEC Student Branch.",s:["Hackathon","Rapid prototyping"],img:"c06.jpg"},
+{t:"Certified Bittensor Learner",i:"HackQuest × Bittensor",d:"4 May 2026",x:"Certificate of Bittensor Learner co-issued by HackQuest and Bittensor (No. 5713742).",s:["Bittensor","Decentralized AI","Web3"],img:"c07.jpg"},
+{t:"National Financial Literacy Quiz 2026",i:"NISM (SEBI)",d:"2026 · College Round",x:"Certificate of Participation in the College Round of the National Financial Literacy Quiz 2026, UG Category, from the School of Computer Applications & Technology, Galgotias University.",s:["Financial literacy","Quiz"],img:"c08.jpg"},
+{t:"Grand Hack IPEC — Idea Submission",i:"HackShastra · IPEC Ghaziabad",d:"26–27 Sept",x:"Certificate of Participation for the Online Idea Submission round of Grand Hack IPEC as a member of ProofForge, representing Galgotias University.",s:["Hackathon","Idea pitching","ProofForge"],img:"c09.jpg"},
+{t:"Build on Blockchain Workshop",i:"DevCircle · Galgotias Tech Council × KIRAPAY",d:"27 Nov 2025",x:"Certificate of Participation for the Build on Blockchain workshop, with practical insights into Blockchain and Web3 technologies.",s:["Blockchain","Web3"],img:"c10.jpg"},
+{t:"InnoSpark 2025 — Idea Pitching",i:"DevCircle · Galgotias Tech Council",d:"10 Oct 2025",x:"Certificate of Participation for showcasing an innovative app/website idea at InnoSpark 2025, the idea pitching competition at Galgotias University.",s:["Idea pitching","Innovation"],img:"c11.jpg"},
+{t:"TCS iON Career Edge — Young Professional",i:"TCS iON (Tata Consultancy Services)",d:"18 Dec 2024 – 1 Jan 2025",x:"Certificate of Achievement for completing the course: communication, presentation and soft skills, career guidance, resume writing, interviews, business etiquette, IT foundational skills and an overview of AI. Cert ID 119854-27605553-1016.",s:["Communication","Resume writing","Interview skills","AI overview"],img:"c12.jpg"}];
+const EXP=[
+{b:"S",r:"IT Intern",o:"Samavart Software Pvt. Ltd.",p:"17 Sep – 17 Dec 2026 · Remote",x:"Hands-on experience in software development, web technologies, testing, and practical software engineering workflows, working with MySQL, Spring Boot, and FastAPI.",t:["MySQL","Spring Boot","FastAPI","Testing"],c:0},
+{b:"E",r:"Java Full Stack Intern",o:"EduSkills Academy",p:"8-week program · Issued 14 Dec 2026",x:"Completed a Java Full Stack program covering Core & Advanced Java, Spring Framework, Spring Boot, Hibernate, MySQL, JavaScript & jQuery, Bootstrap and Git, with a Text Search Indexer project.",t:["Java","Spring Boot","Hibernate","MySQL"],c:1},
+{b:"G",r:"Member",o:"Galgotias Tech Council",p:"Sep 2025 – Present",x:"Member of the university's tech council, taking part in events such as InnoSpark 2025 and the Build on Blockchain workshop.",t:["Team Leadership"],c:10},
+{b:"D",r:"Member",o:"Google Developer Student Clubs – Galgotias University",p:"Apr 2025 – Present · Delhi, India · On-site",x:"Member of the Google Developer Student Clubs chapter at Galgotias University.",t:["Project Management"]}];
+const YEARS=[["2024",["<b>BCA (Hons.) begins</b> at Galgotias University","<b>TCS iON Career Edge</b> course, 18 Dec 2024 – 1 Jan 2025"]],
+["2025",["<b>Apr</b> — joined Google Developer Student Clubs","<b>Sep</b> — joined Galgotias Tech Council","<b>10 Oct</b> — InnoSpark 2025 idea pitching","<b>27 Nov</b> — Build on Blockchain workshop"]],
+["2026",["<b>4 May</b> — Certified Bittensor Learner","<b>12 Jun</b> — Hack-The-Den 2026","<b>22–23 Aug</b> — CodeWars, Top 130 of 500+ teams","<b>25 Aug</b> — PromptWars Virtual (Google × H2S)","<b>17 Sep – 17 Dec</b> — IT Intern at Samavart","<b>15 Oct</b> — volunteered at VibeCon 2.0","<b>14 Dec</b> — Java Full Stack internship, EduSkills"]],
+["2028",["<b>Graduation</b> — BCA (Hons.) Computer Science, expected completion"]]];
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,"0");
+// projects
+$("#projects").innerHTML=PROJECTS.map((p,i)=>`<article class="card rv"><div class="pn">${pad(i+1)}</div><h3>${p.n}</h3><p style="color:var(--mu)">${p.d}</p><div>${p.t.map(t=>`<span class="tag">${t}</span>`).join("")}</div><p><a class="btn" target="_blank" rel="noopener" href="${GH+p.gh}">GitHub</a>${p.live?` <a class="btn p" target="_blank" rel="noopener" href="${p.live}">Live demo</a>`:""}</p></article>`).join("");
+// roles
+const R=["IT Intern","Java Developer","Full-Stack Developer","Software Developer"];let ri=0,ci=0,del=false;
+(function ty(){const w=R[ri];$("#role").textContent=w.slice(0,ci)+"▏";ci+=del?-1:1;let t=del?40:90;if(!del&&ci>w.length){del=true;t=1300}else if(del&&ci<0){del=false;ri=(ri+1)%R.length;ci=0;t=300}setTimeout(ty,t)})();
+// skills orbit
+const CATS=["Featured","Languages","Frontend","Backend","Databases","Core CS","Tools"];let cat="Featured",list=[],act=0,tm;
+$("#pills").innerHTML=CATS.map(c=>`<button class="pill" data-k="${c}">${c}</button>`).join("");
+function setAct(i){act=i;const s=list[i];$("#sbig").textContent=ini(s[0]);$("#sn").textContent=s[0];$("#sc").textContent=s[1];$("#sd").textContent=s[2];document.querySelectorAll(".nn").forEach((e,k)=>e.classList.toggle("on",k===i))}
+function build(){list=SK.filter(s=>cat==="Featured"?s[3]:s[1]===cat);const o=$("#orbit"),R=parseFloat(getComputedStyle(o).getPropertyValue("--R"))||215;
+$("#ring").innerHTML=list.map((s,i)=>{const a=360/list.length*i-90;return `<div class="nd" style="transform:rotate(${a}deg) translateX(${R}px)"><div class="ni" style="transform:rotate(${-a}deg)"><div class="nn" data-i="${i}">${ini(s[0])}</div></div></div>`}).join("");
+document.querySelectorAll(".pill").forEach(p=>p.classList.toggle("on",p.dataset.k===cat));setAct(0)}
+function cycle(){clearInterval(tm);tm=setInterval(()=>{if(!$("#orbit").matches(":hover"))setAct((act+1)%list.length)},2400)}
+$("#pills").onclick=e=>{if(e.target.dataset.k){cat=e.target.dataset.k;build();cycle()}};$("#ring").onclick=e=>{const n=e.target.closest(".nn");if(n)setAct(+n.dataset.i)};
+function fitOrbit(){const w=$("#orbit").clientWidth;$("#orbit").style.setProperty("--R",(innerWidth<=900?w*.4:Math.min(w*.39,215))+"px");$("#orbit").style.setProperty("--n",(innerWidth<=900?40:58)+"px");build()}
+addEventListener("resize",fitOrbit);fitOrbit();cycle();
+// experience + timeline
+$("#xg").innerHTML=EXP.map((e,i)=>`<article class="card xc rv"><div class="gn">${pad(i+1)}</div><div class="bd">${e.b}</div><span class="ch mono">${e.p}</span><h3>${e.r}</h3><p class="mono" style="color:var(--mu)">${e.o}</p><p style="color:#d8d3cc">${e.x}</p><div>${e.t.map(t=>`<span class="tag">${t}</span>`).join("")}</div>${e.c!=null?`<p><button class="btn" data-c="${e.c}">◉ View certificate</button></p>`:""}</article>`).join("");
+$("#xg").onclick=e=>{const b=e.target.closest("[data-c]");if(b)openAt(+b.dataset.c)};
+$("#tl").innerHTML=YEARS.map(y=>`<div class="yr rv"><div class="y">${y[0]}</div><ul>${y[1].map(l=>`<li>${l}</li>`).join("")}</ul></div>`).join("");
+// book
+let k=0,busy=false;const book=$("#book"),N=CERTS.length;
+function show(){const c=CERTS[k];$("#cn").textContent=pad(k+1);$("#cc").textContent=pad(k+1)+" / "+pad(N);
+$("#cimg").innerHTML=`<img src="assets/${c.img}" alt="${c.t}" onerror="this.parentNode.innerHTML='<span class=mono>Image not found: ${c.img}</span>'">`;
+$("#ct").textContent=c.t;$("#cm").textContent=c.i+" · "+c.d;$("#cd").textContent=c.x;$("#cs").innerHTML=c.s.map(s=>`<span class="tag" style="color:#5a4a3a;border-color:#b9a98f">${s}</span>`).join("");$("#cl").href="assets/"+c.img}
+function go(n){if(busy||n===k)return;busy=true;const r=$("#rp"),l=$("#lp"),fw=n>k;
+r.style.transition="transform .35s ease-in,opacity .35s";r.style.transform=`rotateY(${fw?-90:90}deg)`;r.style.opacity=.2;l.style.transition="opacity .35s";l.style.opacity=0;
+setTimeout(()=>{k=n;show();r.style.transition="none";r.style.transform=`rotateY(${fw?90:-90}deg)`;void r.offsetWidth;r.style.transition="transform .45s ease-out,opacity .45s";r.style.transform="none";r.style.opacity=1;l.style.transition="opacity .45s";l.style.opacity=1;setTimeout(()=>busy=false,450)},350)}
+function openBook(i){if(i!=null)k=i;const c=$("#cover");c.classList.add("opening");setTimeout(()=>{c.style.display="none";book.classList.add("open");$("#ctl").style.display="flex";show()},550)}
+function openAt(i){$("#certificates").scrollIntoView();if(book.classList.contains("open"))go(i);else openBook(i)}
+$("#cover").onclick=()=>openBook();$("#next").onclick=()=>go((k+1)%N);$("#prev").onclick=()=>go((k-1+N)%N);
+$("#rp").onclick=e=>{if(!e.target.closest("a"))go((k+1)%N)};
+$("#close").onclick=()=>{book.classList.remove("open");$("#ctl").style.display="none";const c=$("#cover");c.style.display="grid";void c.offsetWidth;c.classList.remove("opening")};
+$("#cimg").onclick=()=>{$("#zoom img").src="assets/"+CERTS[k].img;$("#zoom").style.display="grid"};$("#zoom").onclick=()=>$("#zoom").style.display="none";
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").style.display="none";if(book.classList.contains("open")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()}});
+// contact
+$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(MAIL);$("#cp").textContent="Copied"}catch{$("#cp").textContent="Select & copy"}setTimeout(()=>$("#cp").textContent="Copy",1500)};
+$("#form").onsubmit=async e=>{e.preventDefault();const f=e.target,s=$("#fs"),d=Object.fromEntries(new FormData(f));
+if(!d.name.trim())return s.textContent="Please enter your name.";if(!/^\S+@\S+\.\S+$/.test(d.email))return s.textContent="Please enter a valid email.";if(d.message.trim().length<10)return s.textContent="Message must be at least 10 characters.";
+if(!FORMSPREE_ID){location.href=`mailto:${MAIL}?subject=${encodeURIComponent(d.subject||"Portfolio enquiry")}&body=${encodeURIComponent(d.message+"\n\n— "+d.name+" ("+d.email+")")}`;s.textContent="Opening your email app…";return}
+s.textContent="Sending…";try{const r=await fetch("https://formspree.io/f/"+FORMSPREE_ID,{method:"POST",headers:{Accept:"application/json","Content-Type":"application/json"},body:JSON.stringify(d)});if(!r.ok)throw 0;s.textContent="Message sent. Thank you!";f.reset()}catch{s.textContent="Could not send. Please email me directly."}};
+// ===== AI Buddy =====
+const SUG=["What are your top skills?","Tell me about Proof-of-Work","Where have you interned?","How can I contact you?"];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),lk=s=>esc(s).replace(/(https?:\/\/[^\s|)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,"<br>");
+function add(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.innerHTML=u?esc(t):lk(t);$("#msgs").appendChild(d);$("#msgs").scrollTop=1e9}
+function pj(p){return `${p.n} (${p.t.join(", ")}): ${p.d}\nGitHub: ${GH+p.gh}`+(p.live?`\nLive Demo: ${p.live}`:"")}
+function reply(q){q=q.toLowerCase();
+for(const p of PROJECTS)if(new RegExp(p.k).test(q))return "I built "+pj(p);
+if(/intern|experience|samavart|eduskills|job|worked/.test(q))return "IT Intern at Samavart Software Pvt. Ltd. (17 Sep – 17 Dec 2026, remote) working with MySQL, Spring Boot and FastAPI.\nAlso completed an 8-week Java Full Stack internship at EduSkills Academy (project: Text Search Indexer), and I'm a member of the Galgotias Tech Council and Google Developer Student Clubs.";
+if(/project|built|build|made/.test(q))return "My 6 projects:\n\n"+PROJECTS.map((p,i)=>(i+1)+". "+pj(p)).join("\n\n");
+if(/skill|tech|stack|language|know|good at/.test(q)){const g={};SK.forEach(s=>(g[s[1]]=g[s[1]]||[]).push(s[0]));return Object.entries(g).map(([a,b])=>a+": "+b.join(", ")).join("\n")}
+if(/contact|email|mail|reach|hire|linkedin|github|leetcode|social/.test(q))return `Email: ${MAIL}\nLinkedIn: ${LI}\nGitHub: ${GH}\nLeetCode: ${LC}`;
+if(/certif|achiev|hackathon|award|codewars|bittensor/.test(q))return "I have "+N+" certificates, including: CodeWars Hackathon (Top 130 of 500+ teams), PromptWars Virtual (Google × H2S), Hack-The-Den 2026, Certified Bittensor Learner, TCS iON Career Edge, and the Samavart and EduSkills internship certificates. Open the Certificates section to flip through them.";
+if(/educat|college|univers|gpa|study|degree|bca/.test(q))return "BCA (Hons.) Computer Science at Galgotias University, 2024–2028, GPA 7.5/10.";
+if(/resume|cv/.test(q))return "You can download my resume from the Contact section or the Resume button at the top of the page.";
+if(/^(hi|hello|hey|namaste)/.test(q))return "Hi! I'm Utkarsh's AI Buddy. Ask me about his projects, skills, internships, certificates or how to contact him.";
+return "I can answer questions about Utkarsh's projects, skills, internships, certificates, education and contact details. Try one of the suggestions below!"}
+async function ask(q){add(q,1);const typing=document.createElement("div");typing.className="m";typing.textContent="…";$("#msgs").appendChild(typing);let a;
+if(CHAT_API){try{const r=await fetch(CHAT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q})});a=(await r.json()).reply}catch{}}
+await new Promise(r=>setTimeout(r,500));typing.remove();add(a||reply(q))}
+function reset(){$("#msgs").innerHTML="";add("Hi! I'm UTKARSH'S AI BUDDY. Ask me about my projects, skills, internships, certificates or how to reach me.")}
+$("#sug").innerHTML=SUG.map(s=>`<button type="button">${s}</button>`).join("");$("#sug").onclick=e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)};
+$("#cf").onsubmit=e=>{e.preventDefault();const v=$("#ci").value.trim();if(v){$("#ci").value="";ask(v)}};
+$("#chatbtn").onclick=()=>{const o=$("#chat").classList.toggle("open");$("#chatbtn").textContent=o?"✕":"💬"};$("#x").onclick=()=>{$("#chat").classList.remove("open");$("#chatbtn").textContent="💬"};$("#clr").onclick=reset;reset();
+// resume preview
+function rOpen(){if(matchMedia("(pointer:coarse)").matches){window.open("resume.pdf","_blank");return}$("#rmodal iframe").src="resume.pdf";$("#rmodal").classList.add("open")}
+function rShut(){$("#rmodal").classList.remove("open");$("#rmodal iframe").src="about:blank"}
+$("#rview").onclick=rOpen;$("#rclose").onclick=rShut;addEventListener("keydown",e=>{if(e.key==="Escape")rShut()});
+// nav, dots, reveal
+const secs=[...document.querySelectorAll("section")];$("#dots").innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.id}"></a>`).join("");
+$("#burger").onclick=()=>$("#menu").classList.toggle("show");$("#menu").onclick=()=>$("#menu").classList.remove("show");
+addEventListener("scroll",()=>{$("#top").style.display=scrollY>600?"block":"none";let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight/2)cur=i});document.querySelectorAll("#dots a").forEach((a,i)=>a.classList.toggle("on",i===cur));
+document.querySelectorAll("#menu a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+secs[cur].id));$(".bg").style.transform=`translate(-50%,calc(-50% + ${scrollY*.15}px))`},{passive:true});
+$("#top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// cursor, magnetic buttons, photo tilt
+if(matchMedia("(pointer:fine)").matches){let mx=0,my=0,rx=0,ry=0;addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;$("#cdot").style.transform=`translate(${mx}px,${my}px)`});
+(function lp(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;$("#cring").style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(lp)})();
+document.addEventListener("mouseover",e=>$("#cring").classList.toggle("h",!!e.target.closest("a,button,.nn,.slot,.pg.r,input,textarea")));
+document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")});
+const ph=$("#ph");ph.addEventListener("mousemove",e=>{const r=ph.getBoundingClientRect();ph.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*6}deg)`});ph.addEventListener("mouseleave",()=>ph.style.transform="")}
+</script></body></html>
