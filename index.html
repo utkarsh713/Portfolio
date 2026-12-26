@@ -291,4 +291,82 @@ if(matchMedia("(pointer:fine)").matches){let mx=0,my=0,rx=0,ry=0;addEventListene
 document.addEventListener("mouseover",e=>$("#cring").classList.toggle("h",!!e.target.closest("a,button,.nn,.slot,.pg.r,input,textarea")));
 document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")});
 const ph=$("#ph");ph.addEventListener("mousemove",e=>{const r=ph.getBoundingClientRect();ph.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*6}deg)`});ph.addEventListener("mouseleave",()=>ph.style.transform="")}
-</script></body></html>
+</script><style id="name-particles-css">
+.hero>#nmc{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.hero h1.fx{color:transparent;text-shadow:none}
+</style>
+<script id="name-particles">
+(()=>{
+const hero=document.querySelector(".hero"),h1=hero&&hero.querySelector("h1");
+if(!h1||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const c=document.createElement("canvas"),x=c.getContext("2d");
+c.id="nmc";c.setAttribute("aria-hidden","true");hero.appendChild(c);
+let P=[],W=0,H=0,cx=0,cy=0,S=2,mx=-1e4,my=-1e4,seen=true,raf=0,lastW=0;
+
+function build(first){
+  const hr=hero.getBoundingClientRect(),r=h1.getBoundingClientRect(),cs=getComputedStyle(h1);
+  const d=Math.min(devicePixelRatio||1,2);
+  W=hero.clientWidth;H=hero.clientHeight;lastW=innerWidth;
+  c.width=W*d;c.height=H*d;c.style.width=W+"px";c.style.height=H+"px";x.setTransform(d,0,0,d,0,0);
+  const fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*.95;
+  const o=document.createElement("canvas"),g=o.getContext("2d",{willReadFrequently:true});
+  o.width=W;o.height=H;g.font=fs+"px Anton,Impact,sans-serif";g.textBaseline="alphabetic";
+  const m=g.measureText("H"),asc=m.fontBoundingBoxAscent||fs*1.18,des=m.fontBoundingBoxDescent||fs*.33;
+  const lines=h1.innerText.toUpperCase().split("\n").filter(Boolean);
+  let wide=0;
+  lines.forEach((t,i)=>{
+    g.fillText(t,r.left-hr.left,r.top-hr.top+i*lh+(lh-asc-des)/2+asc);
+    wide=Math.max(wide,g.measureText(t).width);
+  });
+  cx=r.left-hr.left+wide/2;cy=r.top-hr.top+r.height/2;
+  const gap=Math.max(2,Math.round(fs/34));S=gap*.8;
+  const px=g.getImageData(0,0,W,H).data,old=P;P=[];
+  for(let y=0;y<H;y+=gap)for(let i=0;i<W;i+=gap){
+    if(px[(y*W+i)*4+3]<128)continue;
+    const a=Math.random()*6.283,far=Math.max(W,H)*(.6+Math.random()*.5);
+    const p=old[P.length];
+    P.push({tx:i-cx,ty:y-cy,z:(Math.random()-.5)*14,
+      x:p?p.x:first?cx+Math.cos(a)*far:i,y:p?p.y:first?cy+Math.sin(a)*far:y,
+      vx:0,vy:0,k:.008+Math.random()*.014});
+  }
+  h1.classList.add("fx");
+}
+
+function tick(t){
+  raf=0;
+  x.clearRect(0,0,W,H);x.fillStyle="#F5F1EB";
+  const ay=Math.sin(t/1600)*.14,ax=Math.sin(t/2300)*.08;
+  const cY=Math.cos(ay),sY=Math.sin(ay),cX=Math.cos(ax),sX=Math.sin(ax);
+  const R=innerWidth<900?60:90;
+  for(const p of P){
+    // halka 3D ghumav + perspective
+    const X=p.tx*cY+p.z*sY,z1=p.z*cY-p.tx*sY;
+    const Y=p.ty*cX-z1*sX,Z=p.ty*sX+z1*cX;
+    const s=900/(900+Z),gx=cx+X*s,gy=cy+Y*s;
+    // mouse / touch se door bhagna
+    const dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;
+    if(q<R*R){const dist=Math.sqrt(q)||1,f=(1-dist/R)*7;p.vx+=dx/dist*f;p.vy+=dy/dist*f;}
+    // wapas apni jagah
+    p.vx=(p.vx+(gx-p.x)*p.k)*.86;p.vy=(p.vy+(gy-p.y)*p.k)*.86;
+    p.x+=p.vx;p.y+=p.vy;
+    x.fillRect(p.x-S*s/2,p.y-S*s/2,S*s,S*s);
+  }
+  if(seen)raf=requestAnimationFrame(tick);
+}
+const run=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+
+const point=e=>{const b=hero.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top};
+const away=()=>{mx=my=-1e4};
+hero.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")point(e)});
+hero.addEventListener("pointerleave",away);
+["touchstart","touchmove"].forEach(n=>hero.addEventListener(n,e=>point(e.touches[0]),{passive:true}));
+["touchend","touchcancel"].forEach(n=>hero.addEventListener(n,away));
+
+document.fonts.load("100px Anton").catch(()=>{}).then(()=>{
+  build(true);run();
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)run()}).observe(hero);
+  let t;addEventListener("resize",()=>{if(innerWidth===lastW)return;clearTimeout(t);t=setTimeout(()=>build(false),200)});
+});
+})();
+</script>
+</body></html>
